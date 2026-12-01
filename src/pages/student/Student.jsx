@@ -23,6 +23,7 @@ export default function Student(){
   const [searchParams]=useSearchParams();
   const [exams]=useExams();
   const [,setResults]=useResults();
+  const [step,setStep]=useState('welcome');const [info,setInfo]=useState({name:'',phone:'',cls:''});const [errors,setErrors]=useState({});
   const examIdParam=searchParams.get('exam');
   const matchedByClass=info.cls
     ?(exams.find(e=>e.active&&e.questions?.length===25&&e.cls===info.cls)||exams.find(e=>e.active&&e.questions?.length===25&&!e.cls))
@@ -30,8 +31,6 @@ export default function Student(){
   const activeExam=(examIdParam?exams.find(e=>e.id===examIdParam):matchedByClass)||exams.find(e=>e.active)||exams[0]||{id:'none',title:'অনলাইন পরীক্ষা',duration:20,active:false,passMark:null,questions:[]};
   const qs=activeExam.questions||[];
   const settings=activeExam;
-
-  const [step,setStep]=useState('welcome');const [info,setInfo]=useState({name:'',phone:'',cls:''});const [errors,setErrors]=useState({});
   const [answers,setAnswers]=useState({});const [cur,setCur]=useState(0);const [confirm,setConfirm]=useState(false);const [result,setResult]=useState(null);
   const [left,setLeft]=useState(0);const endAt=useRef(0);const done=useRef(false);
   const total=qs.length;
