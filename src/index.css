@@ -1,0 +1,17 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer base{
+  html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+  body{@apply bg-bg text-ink font-sans leading-relaxed antialiased}
+  button,a,input,select,textarea{touch-action:manipulation}
+  :focus-visible{@apply outline-2 outline-offset-2 outline-primary}
+}
+@layer components{
+  .btn{@apply inline-flex min-h-12 items-center justify-center gap-2 rounded-field px-5 py-2.5 font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100}
+  .btn-primary{@apply btn bg-primary text-white hover:bg-blue-700}
+  .btn-ghost{@apply btn border border-line bg-white text-ink hover:bg-tint}
+  .btn-danger{@apply btn bg-bad text-white hover:bg-red-700}
+  .input{@apply h-12 w-full rounded-field border border-line bg-white px-4 text-base focus:border-primary}
+  .card{@apply rounded-card border border-line bg-white p-4 shadow-sm sm:p-5}
+  .label{@apply mb-1.5 block text-sm font-medium}
+  .err{@apply mt-1 text-sm text-bad}
+}
